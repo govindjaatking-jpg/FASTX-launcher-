@@ -1,4 +1,4 @@
-//! One-time ABI-matched Volt Launcher update reminder, plus the in-app
+//! One-time ABI-matched FastX Launcher update reminder, plus the in-app
 //! downloader behind its Update button.
 //!
 //! The APK is fetched here, byte by byte, into the profile's own folder and
@@ -15,9 +15,9 @@ use std::{
 };
 
 const RELEASES_LIST_URL: &str =
-    "https://api.github.com/repos/entitybrian69-bit/Volt-launcher/releases?per_page=15";
+    "https://api.github.com/repos/govindjaatking-jpg/FASTX-launcher-/releases?per_page=15";
 const RELEASES_LATEST_URL: &str =
-    "https://api.github.com/repos/entitybrian69-bit/Volt-launcher/releases/latest";
+    "https://api.github.com/repos/govindjaatking-jpg/FASTX-launcher-/releases/latest";
 const SEEN_FILE: &str = "volt-seen-updates.json";
 
 #[derive(Clone, Debug)]

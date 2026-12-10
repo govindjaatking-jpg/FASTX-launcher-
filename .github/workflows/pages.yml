@@ -2,7 +2,7 @@ name: Website
 
 on:
   push:
-    branches: [arena/0cae2b73-volt-launcher]
+    branches: [arena/08d94690-fastx-launcher]
     paths:
       - "website/**"
       - ".github/workflows/pages.yml"

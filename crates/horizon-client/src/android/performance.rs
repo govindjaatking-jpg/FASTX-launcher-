@@ -202,7 +202,7 @@ pub fn export(home: &Path) -> std::result::Result<(), String> {
     if crate::platform::open_documents("reports") {
         Ok(())
     } else {
-        Err("Open the system Files app, then Volt Launcher / Reports.".into())
+        Err("Open the system Files app, then FastX Launcher / Reports.".into())
     }
 }
 

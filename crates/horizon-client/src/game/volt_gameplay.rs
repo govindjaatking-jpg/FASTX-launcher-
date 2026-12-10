@@ -1,7 +1,7 @@
-//! Live in-world & HUD runtime hooks for **Volt Settings 1.0.0**:
+//! Live in-world & HUD runtime hooks for **FastX Settings 1.0.0**:
 //! - **`Volt QoL` (`#2`, `#3`, `#8`, `#9`, `#15`, `#17`, `#18`, `#25`)**
 //! - **`Volt Chat` (`#21` Chat Suite)**
-//! - **`Volt Visuals` (`#19` Connected Glass, Better Grass, 3D Dropped Items)**
+//! - **`FastX Visuals` (`#19` Connected Glass, Better Grass, 3D Dropped Items)**
 //! - **`Volt 50-Mod Catalog` (`volt_mods` pure-Rust HUDs & gameplay mechanics)**
 
 use super::{Dim, Game, Screen};
@@ -358,7 +358,7 @@ impl Game<'_> {
         false
     }
 
-    /// Client-only day_time & weather override (`Volt Mods` -> `Client Time & Weather`).
+    /// Client-only day_time & weather override (`FastX Mods` -> `Client Time & Weather`).
     pub(super) fn volt_effective_time_weather(
         &self,
         day_time: i64,
@@ -374,7 +374,7 @@ impl Game<'_> {
         }
     }
 
-    /// Protects valuable tools with <= 3 durability left (`Volt Mods` -> `Tool-Break Protection`).
+    /// Protects valuable tools with <= 3 durability left (`FastX Mods` -> `Tool-Break Protection`).
     pub(super) fn blocks_tool_break(&mut self) -> bool {
         if !self.settings.extras.volt_mods.tool_break_shield {
             return false;
@@ -642,7 +642,7 @@ impl Game<'_> {
             }
         }
 
-        // 6. Volt Mods #16 Floating Damage Popups + #4 Attack Reach tracking
+        // 6. FastX Mods #16 Floating Damage Popups + #4 Attack Reach tracking
         if mods.damage_popups || mods.reach_hud {
             for mob in &self.mobs {
                 let prev = self
@@ -772,7 +772,7 @@ impl Game<'_> {
             }
         }
 
-        // C. Volt Mods #15 Projectile Trajectory Preview Arc
+        // C. FastX Mods #15 Projectile Trajectory Preview Arc
         if mods.trajectory_arc
             && let Some(held) = self.held()
         {
@@ -833,7 +833,7 @@ impl Game<'_> {
             }
         }
 
-        // D. Volt Mods #17 Tactical Hitbox Vectors
+        // D. FastX Mods #17 Tactical Hitbox Vectors
         if mods.hitbox_plus {
             for mob in self.mobs.iter().take(32) {
                 if mob.death_time > 0 || mob.is_invisible() {
@@ -1026,7 +1026,7 @@ impl Game<'_> {
             }
         }
 
-        // 4. Volt Mods HUDs (CPS, Ping, Coordinates, Reach, FPS Pill, Armor, Durability, Potions, Inventory HUD+)
+        // 4. FastX Mods HUDs (CPS, Ping, Coordinates, Reach, FPS Pill, Armor, Durability, Potions, Inventory HUD+)
         let mut pill_parts: Vec<String> = Vec::new();
         if mods.fps_ping_pill {
             let r = self.extras.fps.reading();
@@ -1301,7 +1301,7 @@ impl Game<'_> {
             );
         }
 
-        // Custom Crosshair Pro (#7 in Volt Mods)
+        // Custom Crosshair Pro (#7 in FastX Mods)
         if mods.custom_crosshair != CrosshairStyle::Vanilla && self.screen == Screen::Playing {
             let cx = (w * 0.5).floor();
             let cy = (h * 0.5).floor();
@@ -1337,7 +1337,7 @@ impl Game<'_> {
             }
         }
 
-        // Damage Direction Indicator Arc (#18 in Volt Mods)
+        // Damage Direction Indicator Arc (#18 in FastX Mods)
         if mods.damage_direction_hud
             && let Some(p) = self.player.as_ref()
             && p.health.hurt_animation_time > 0
@@ -1349,7 +1349,7 @@ impl Game<'_> {
             batch.fill(atlas, cx - 5.0, cy - 5.0, 10.0, 10.0, rgba(255, 42, 64, alpha));
         }
 
-        // Floating Damage Popups (#16 in Volt Mods)
+        // Floating Damage Popups (#16 in FastX Mods)
         if mods.damage_popups
             && let Some((cam_pos, cam_yaw, cam_pitch, cam_fov)) = self.locator_camera
         {
@@ -2694,9 +2694,9 @@ impl Game<'_> {
     }
 
     /// REC: starts or stops recording playback into an MP4 in the
-    /// profile's `recordings/` folder — the same place Volt Recorder
+    /// profile's `recordings/` folder — the same place FastX Recorder
     /// saves, so every video shows in the launcher's Captures panel and
-    /// the system Files app (Volt Launcher > Recordings). The playback
+    /// the system Files app (FastX Launcher > Recordings). The playback
     /// clock stamps the frames, so the video runs at the chosen speed
     /// regardless of render rate.
     fn replay_toggle_export(&mut self) {
@@ -2725,7 +2725,7 @@ impl Game<'_> {
                     .map(|s| s.to_string_lossy().into_owned())
                     .unwrap_or_else(|| "replay".to_string());
                 // The game runs inside the profile's game folder, so this
-                // is `{game}/recordings/`, exactly where Volt Recorder
+                // is `{game}/recordings/`, exactly where FastX Recorder
                 // saves (the Captures panel and Files app list it).
                 let t = ctl.time_ms.load(Relaxed);
                 std::path::PathBuf::from("recordings").join(format!(
@@ -3010,7 +3010,7 @@ fn estimate_armor_max_dur(item: &str) -> u32 {
     }
 }
 
-/// Returns concise enchantment max-level & target gear note (`Volt Mods` -> `Enchantment Max Guide`).
+/// Returns concise enchantment max-level & target gear note (`FastX Mods` -> `Enchantment Max Guide`).
 pub(super) fn enchant_guide_note(line_plain: &str) -> Option<&'static str> {
     let low = line_plain.to_lowercase();
     if low.contains("sharpness") {

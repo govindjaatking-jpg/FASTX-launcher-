@@ -41,12 +41,12 @@ pub(crate) mod theme {
     /// polished silver, whatever accent color Classic is set to.
     fn accent() -> u32 { if liquid() { return hex(0xdfe4ec, 255); } hex(look().glass.accent, 255) }
     fn choose(dark_value: u32, light_value: u32) -> u32 { if dark() { dark_value } else { light_value } }
-    pub fn BG() -> u32 { if liquid() { return hex(0x060709, 255); } choose(hex(0x0c0e13,255), hex(0xedf1f0,255)) }
-    pub fn BACKDROP() -> u32 { if liquid() { return hex(0x04060c, 225); } hex(0x070a1a, 215) }
-    pub fn RAIL() -> u32 { if liquid() { return hex(0x0c0e13, 172); } choose(hex(0x15181f,205), hex(0xfcfdfd,225)) }
-    pub fn CARD() -> u32 { if liquid() { return hex(0x11141b, 172); } choose(hex(0x1a1d25,215), hex(0xfcfdfd,230)) }
-    pub fn CARD_INNER() -> u32 { if liquid() { return hex(0x191d26, 188); } choose(hex(0x272c36,225), hex(0xe7ecea,245)) }
-    pub fn HOVER() -> u32 { if liquid() { return hex(0x272d3a, 212); } choose(hex(0x343a46,235), hex(0xd8e0dd,245)) }
+    pub fn BG() -> u32 { if liquid() { return hex(0x07101f, 255); } choose(hex(0x0b1220,255), hex(0xedf4ff,255)) }
+    pub fn BACKDROP() -> u32 { if liquid() { return hex(0x040a16, 232); } hex(0x07101f, 215) }
+    pub fn RAIL() -> u32 { if liquid() { return hex(0x0c192b, 180); } choose(hex(0x121d30,205), hex(0xfcfdff,225)) }
+    pub fn CARD() -> u32 { if liquid() { return hex(0x102038, 184); } choose(hex(0x17253a,215), hex(0xfcfdff,230)) }
+    pub fn CARD_INNER() -> u32 { if liquid() { return hex(0x172a45, 196); } choose(hex(0x24364e,225), hex(0xe7eff8,245)) }
+    pub fn HOVER() -> u32 { if liquid() { return hex(0x234064, 220); } choose(hex(0x304665,235), hex(0xd8e5f5,245)) }
     pub fn HERO_BG() -> u32 { CARD() }
     pub fn HERO_GLOW() -> u32 { lerp(CARD(), accent(), 0.22) }
     pub fn HERO_GLOW_SOFT() -> u32 { lerp(CARD(), accent(), 0.12) }
@@ -75,21 +75,19 @@ pub(crate) mod theme {
     pub fn STATUS_BAD() -> u32 { choose(hex(0xf87171,255), hex(0xb91c1c,255)) }
     pub fn GLASS() -> u32 {
         if liquid() {
-            // Near-clear smoked crystal; a cool silver shimmer published by
-            // the moonlight scene rolls softly through every panel.
+            // Blue-smoked crystal; the launcher keeps its liquid-glass motion
+            // while the panels shift to FASTX's midnight/electric palette.
             let e = ember();
-            return lerp(hex(0x0c0e13, 150), hex(0x1b1f28, 160), 0.5 * e);
+            return lerp(hex(0x0a1729, 174), hex(0x173354, 186), 0.5 * e);
         }
-        if !dark() { return hex(0xffffff, 214); }
-        // Neutral smoked glass per the chosen reference, faintly tinted by
-        // the upstream accent-derived plate so accents still colour panels.
-        lerp(hex(0x16191f, 202), {
+        if !dark() { return hex(0xffffff, 218); }
+        lerp(hex(0x111d30, 208), {
             let glass = look().glass;
-            hex(glass.plate, 202)
+            hex(glass.plate, 208)
         }, 0.18)
     }
-    pub fn GLASS_INNER() -> u32 { if liquid() { return hex(0xffffff, (13.0 + 9.0 * ember()) as u8); } choose(hex(0xffffff,14), hex(0x101a14,12)) }
-    pub fn GLASS_BORDER() -> u32 { if liquid() { let e = ember(); return lerp(hex(0xffffff, (44.0 + 30.0 * e) as u8), hex(0xdfe6f2, 96), 0.45 * e); } choose(hex(0xffffff,36), hex(0x3c4a44,30)) }
+    pub fn GLASS_INNER() -> u32 { if liquid() { return hex(0x9dccff, (12.0 + 10.0 * ember()) as u8); } choose(hex(0xffffff,14), hex(0x101a28,12)) }
+    pub fn GLASS_BORDER() -> u32 { if liquid() { let e = ember(); return lerp(hex(0x9dccff, (38.0 + 34.0 * e) as u8), hex(0x52baff, 104), 0.45 * e); } choose(hex(0xffffff,36), hex(0x3c526e,30)) }
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -1391,7 +1389,7 @@ impl DrawCtx<'_> {
             ui.rounded(chip[0], chip[1], chip[2], chip[3], 11.0,
                 horizon_client::ui_theme::color::hex(0xf2f3fb, 230));
             ui.volt_logo(chip[0] + 4.0, chip[1] + 4.0, 32.0, 32.0);
-            let name = if *id == 0 { "Volt".to_owned() } else { format!("Profile {id}") };
+            let name = if *id == 0 { "FastX".to_owned() } else { format!("Profile {id}") };
             let name = ui.fit_text(Face::LauncherMedium, 13.5, &name, rw - 96.0);
             ui.text(Face::LauncherMedium, 13.5, row[0] + 58.0, row[1] + 9.0, theme::TEXT(), &name);
             ui.rounded(row[0] + 58.0, row[1] + 37.0, 6.0, 6.0, 3.0, theme::ONLINE());
@@ -1405,7 +1403,7 @@ impl DrawCtx<'_> {
         let foot_step = if short { 30.0 } else { 40.0 };
         let foot_height = if short { 27.0 } else { 36.0 };
         for (i, (label, action)) in [("Account", Action::Page(Page::Account)),
-            ("Volt Settings", Action::Page(Page::VoltSettings))].iter().enumerate() {
+            ("FastX Settings", Action::Page(Page::VoltSettings))].iter().enumerate() {
             styled_button(ui, self.targets, [rx + 12.0, foot_y + i as f32 * foot_step, rw - 24.0, foot_height],
                 label, *action, BtnStyle::Subtle, false);
         }
@@ -1445,7 +1443,7 @@ impl DrawCtx<'_> {
             // ("is the fix on this phone?") at a glance.
             let commit = option_env!("HORIZON_ANDROID_BUILD_COMMIT").unwrap_or("unknown");
             ui.text(Face::LauncherRegular, 11.0, rx + 16.0, ry + rh - 26.0, theme::DIM(),
-                &format!("Volt Launcher {} (build {})", crate::backend::VERSION,
+                &format!("FastX Launcher {} (build {})", crate::backend::VERSION,
                     commit.get(..7).unwrap_or(commit)));
         }
     }
@@ -1512,7 +1510,7 @@ impl DrawCtx<'_> {
             44.0,
             text_vcenter(10.0, 34.0, 12.5),
             theme::TEXT(),
-            "VOLT LAUNCHER",
+            "FASTX LAUNCHER",
         );
         draw_account_chip(
             ui,
@@ -1539,7 +1537,7 @@ impl DrawCtx<'_> {
             let prox = (1.0 - (self.sidebar_anim - i as f32).abs()).clamp(0.0, 1.0);
             let label = match page {
                 Page::Installed => "Files",
-                Page::VoltSettings => "Volt",
+                Page::VoltSettings => "FastX",
                 Page::Settings => "Setup",
                 _ => page.name(),
             };
@@ -1596,7 +1594,7 @@ impl DrawCtx<'_> {
         self.draw_lobby_home(ui, area, account_status);
     }
 
-    /// The Liquid Glass home: moonlit vista behind, chrome VOLT brand
+    /// The Liquid Glass home: moonlit vista behind, chrome FASTX brand
     /// top-left, glass account chip and the Discord button top-right, a
     /// destination rail down the left edge, a gallery rail (Worlds / Server /
     /// Shots / Replay) down the right edge, the chrome-rimmed PLAY pill at
@@ -1613,9 +1611,9 @@ impl DrawCtx<'_> {
         let m = if compact { 12.0 } else { 18.0 };
         let shimmer = theme::ember();
 
-        // ---- Brand, top-left: V logo + VOLT, playtime whispered under it ----
+        // ---- Brand, top-left: FASTX mark + FASTX, playtime whispered under it ----
         ui.volt_logo(ax + m, ay + m, 34.0, 34.0);
-        ui.text(Face::Display, 21.0, ax + m + 44.0, ay + m + 4.0, hex(0xf2f4f8, 255), "VOLT");
+        ui.text(Face::Display, 21.0, ax + m + 44.0, ay + m + 4.0, hex(0xf2f4f8, 255), "FASTX");
         let secs = self.catalog.config.play_seconds;
         let time = if secs == 0 { "0 h".to_owned() }
             else if secs < 3600 { format!("{} min", (secs / 60).max(1)) }
@@ -1859,7 +1857,7 @@ impl DrawCtx<'_> {
 
         // ---- Brand, flush to the top-left corner ----
         ui.volt_logo(ax + 2.0, ay + m, 32.0, 32.0);
-        ui.text(Face::Display, 19.0, ax + 42.0, ay + m + 1.0, theme::TEXT(), "VOLT");
+        ui.text(Face::Display, 19.0, ax + 42.0, ay + m + 1.0, theme::TEXT(), "FASTX");
         ui.text(Face::LauncherRegular, 10.5, ax + 42.0, ay + m + 22.0, theme::MUTED(),
             "Minecraft 26.3 · Native Rust");
 
@@ -1918,12 +1916,12 @@ impl DrawCtx<'_> {
             .map(|a| a.name.clone())
             .unwrap_or_else(|| self.catalog.config.name.clone());
         let cards: [(&str, String, Page, u32, u32, Action); 3] = [
-            ("MODS", "Built into Volt".to_owned(), Page::Mods,
-                hex(0xd8455f, 255), hex(0xa32a44, 255), Action::Page(Page::Mods)),
+            ("MODS", "Built into FastX".to_owned(), Page::Mods,
+                hex(0x177fff, 255), hex(0x1454c7, 255), Action::Page(Page::Mods)),
             ("MY SKIN", skin_sub, Page::Account,
-                hex(0x3f7bea, 255), hex(0x2a54c0, 255), Action::Page(Page::Account)),
-            ("SHADERS", "Volt Visuals".to_owned(), Page::Shaders,
-                hex(0x58b956, 255), hex(0x398f3f, 255), Action::Page(Page::Shaders)),
+                hex(0x25baff, 255), hex(0x0876d8, 255), Action::Page(Page::Account)),
+            ("SHADERS", "FastX Visuals".to_owned(), Page::Shaders,
+                hex(0x5969ff, 255), hex(0x3542c6, 255), Action::Page(Page::Shaders)),
         ];
         for (i, (title, sub, page, top, bottom, action)) in cards.iter().enumerate() {
             // Flush to the screen's left edge.
@@ -2004,23 +2002,23 @@ impl DrawCtx<'_> {
         let px0 = ax + (w - play_w) * 0.5;
         if installing {
             let slab = [px0, bar_y, play_w, bar_h];
-            pixel_panel(ui, slab, hex(0xd8455f, 255), hex(0xa32a44, 255));
+            pixel_panel(ui, slab, hex(0x147fff, 255), hex(0x104db5, 255));
             let index = InstallStage::ALL.iter().position(|s| *s == progress.stage).unwrap_or(0);
             let part = if progress.total > 0 { progress.done as f32 / progress.total as f32 } else { 0.0 };
             let fraction = ((index as f32 + part.clamp(0.0, 1.0)) / InstallStage::ALL.len() as f32)
                 .clamp(0.0, 1.0);
             draw_centered_text(ui, Face::LauncherMedium, 10.0,
-                [slab[0], bar_y + 8.0, play_w, 12.0], hex(0x3d0812, 220), "INSTALLING");
+                [slab[0], bar_y + 8.0, play_w, 12.0], hex(0x061a37, 220), "INSTALLING");
             draw_centered_text(ui, Face::Display, 19.0,
-                [slab[0], bar_y + 20.0, play_w, 24.0], hex(0x3d0812, 255),
+                [slab[0], bar_y + 20.0, play_w, 24.0], hex(0x061a37, 255),
                 &format!("{:.0}%", fraction * 100.0));
             let bar = [slab[0] + 16.0, bar_y + bar_h - 16.0, play_w - 32.0, 5.0];
-            ui.rounded(bar[0], bar[1], bar[2], bar[3], 2.5, hex(0x3d0812, 130));
-            ui.rounded(bar[0], bar[1], (bar[2] * fraction).max(5.0), bar[3], 2.5, hex(0xffe3e9, 255));
+            ui.rounded(bar[0], bar[1], bar[2], bar[3], 2.5, hex(0x061a37, 130));
+            ui.rounded(bar[0], bar[1], (bar[2] * fraction).max(5.0), bar[3], 2.5, hex(0xdaf6ff, 255));
         } else {
             let slab = [px0, bar_y, play_w, bar_h];
             let v_start = ui.batch_mut().vertices.len();
-            pixel_panel(ui, slab, hex(0xd8455f, 255), hex(0xa32a44, 255));
+            pixel_panel(ui, slab, hex(0x147fff, 255), hex(0x104db5, 255));
             let label = if installed { "Play" } else if self.error.is_some() { "Retry" } else { "Download" };
             let ink = hex(0xffffff, 255);
             let font = 20.0;
@@ -2112,7 +2110,7 @@ impl DrawCtx<'_> {
                 let link_h = (h - card_h - 14.0).clamp(0.0, 72.0);
                 if link_h >= 48.0 {
                     for (i, (label, note, action)) in [
-                        ("Shaders", "Volt Shaders & shader packs", Action::Page(Page::Shaders)),
+                        ("Shaders", "FastX Shaders & shader packs", Action::Page(Page::Shaders)),
                         ("Files", "Imported content and folders", Action::Page(Page::Installed)),
                     ].iter().enumerate() {
                         let r = [x + i as f32 * (half + gap), link_y, half, link_h];
@@ -2255,7 +2253,7 @@ impl DrawCtx<'_> {
                 let shots = self.catalog.screenshots.clone();
                 let clips = self.catalog.recordings.clone();
                 let summary = if clips.is_empty() && shots.is_empty() {
-                    "No captures yet. Screenshots and Volt Recorder clips land here.".to_owned()
+                    "No captures yet. Screenshots and FastX Recorder clips land here.".to_owned()
                 } else {
                     format!("{} recording(s) \u{2022} {} screenshot(s) \u{2022} Tap a picture to see it full screen", clips.len(), shots.len())
                 };
@@ -2285,7 +2283,7 @@ impl DrawCtx<'_> {
                     let label = ui.fit_text(Face::LauncherMedium, 12.5, name, row[2] - 150.0);
                     ui.text(Face::LauncherMedium, 12.5, row[0] + 10.0, row[1] + 3.0, theme::TEXT(), &label);
                     let mib = *size as f32 / (1024.0 * 1024.0);
-                    let sub = format!("Volt Recorder \u{2022} {mib:.1} MiB");
+                    let sub = format!("FastX Recorder \u{2022} {mib:.1} MiB");
                     ui.text(Face::LauncherRegular, 11.0, row[0] + 10.0, row[1] + 18.0, theme::MUTED(), &sub);
                     let del = [row[0] + row[2] - 50.0, row[1] + 3.0, 42.0, 28.0];
                     styled_button(ui, self.targets, del, "Del", Action::DeleteRecording(i), BtnStyle::Secondary, true);
@@ -2315,10 +2313,10 @@ impl DrawCtx<'_> {
                 ui.batch_mut().clip_since(start, bounds[0], bounds[1], bounds[2], bounds[3]);
             }
             HomeTab::Replays => {
-                ui.text(Face::LauncherMedium, 15.0, x + 8.0, y + 8.0, theme::TEXT(), "Volt Replays");
+                ui.text(Face::LauncherMedium, 15.0, x + 8.0, y + 8.0, theme::TEXT(), "FastX Replays");
                 let replays = &self.catalog.replays;
                 let summary = if replays.is_empty() {
-                    "No replays yet. Turn on Replay Recording in Volt Settings > Volt QoL, play, and your sessions appear here.".to_owned()
+                    "No replays yet. Turn on Replay Recording in FastX Settings > FastX QoL, play, and your sessions appear here.".to_owned()
                 } else {
                     format!("{} recorded sessions \u{2022} Tap one to watch it", replays.len())
                 };
@@ -3437,11 +3435,11 @@ impl DrawCtx<'_> {
                 || blurb.to_lowercase().contains(&query)
         };
         let mut rows: Vec<(Kind, bool, String)> = Vec::new();
-        if hit("Volt Replay", "Records your sessions replays timeline") {
+        if hit("FastX Replay", "Records your sessions replays timeline") {
             rows.push((
                 Kind::Replay,
                 self.catalog.extras.volt_qol.replay_buffer,
-                "Volt Replay".to_owned(),
+                "FastX Replay".to_owned(),
             ));
         }
         for (i, &(id, _, _)) in bundled.iter().enumerate() {
@@ -3512,10 +3510,10 @@ impl DrawCtx<'_> {
             match kind {
                 Kind::Replay => {
                     draw_centered_text(ui, Face::LauncherMedium, 18.0, icon, theme::CRIMSON(), "V");
-                    let title = ui.fit_text(Face::LauncherMedium, 14.0, "Volt Replay 1.0.0", text_w);
+                    let title = ui.fit_text(Face::LauncherMedium, 14.0, "FastX Replay 1.0.0", text_w);
                     ui.text(Face::LauncherMedium, 14.0, tx, ry + 10.0, theme::TEXT(), &title);
                     let state = if enabled { "Recording on" } else { "Recording off" };
-                    let line = format!("Volt mod · Built into this APK · {state}");
+                    let line = format!("FastX mod · Built into this APK · {state}");
                     let line = ui.fit_text(Face::LauncherRegular, 11.0, &line, text_w);
                     ui.text(Face::LauncherRegular, 11.0, tx, ry + 31.0, theme::DIM(), &line);
                     let blurb = ui.fit_text(
@@ -3638,7 +3636,7 @@ impl DrawCtx<'_> {
                     let title = ui.fit_text(Face::LauncherMedium, 14.0, &title, text_w);
                     ui.text(Face::LauncherMedium, 14.0, tx, ry + 10.0, theme::TEXT(), &title);
                     let state = if enabled { "On in game" } else { "Off in game" };
-                    let line = format!("Volt mod · {} · {state}", meta.category.label());
+                    let line = format!("FastX mod · {} · {state}", meta.category.label());
                     let line = ui.fit_text(Face::LauncherRegular, 11.0, &line, text_w);
                     ui.text(Face::LauncherRegular, 11.0, tx, ry + 31.0, theme::DIM(), &line);
                     let blurb = ui.fit_text(Face::LauncherRegular, 11.0, meta.summary, text_w);
@@ -4159,7 +4157,7 @@ impl DrawCtx<'_> {
         ui.text(Face::LauncherMedium, 19.0, cx + pad_x + 6.0, y + 12.0, theme::TEXT(), "Controls");
         let active_line = match &self.catalog.active_controls {
             Some(m) => format!("Active: {} ({}) - {} buttons", m.name, m.format, m.buttons),
-            None => "Active: Volt Default touch controls".to_owned(),
+            None => "Active: FastX Default touch controls".to_owned(),
         };
         let fit_a = ui.fit_text(Face::LauncherMedium, 13.0, &active_line, cw - pad_x * 2.0 - 12.0);
         ui.text(
@@ -4493,7 +4491,7 @@ impl DrawCtx<'_> {
                 false,
             ),
             (
-                "About · Owner",
+                "About FASTX",
                 "entitybrian".to_owned(),
                 Action::AboutOwner,
                 None,
@@ -4525,7 +4523,7 @@ impl DrawCtx<'_> {
             )
         } else {
             format!(
-                "Active: Default Volt Touch Controls (Profile {})",
+                "Active: Default FastX Touch Controls (Profile {})",
                 c.profile
             )
         };
@@ -5036,7 +5034,7 @@ impl DrawCtx<'_> {
                 false,
             ),
             (
-                "Volt Reflex low-latency",
+                "FastX Reflex low-latency",
                 String::new(),
                 Action::VoltExtra(Item::VoltReflex),
                 Some(ex.volt_reflex),
@@ -5374,7 +5372,7 @@ impl DrawCtx<'_> {
                 cx + 20.0,
                 cy + 11.0,
                 theme::TEXT(),
-                "Volt Performance & Optimization Suite",
+                "FastX Performance & Optimization Suite",
             );
             let hw_fit = ui.fit_text(Face::LauncherRegular, 13.0, &hw_summary, (cw - 320.0).max(160.0));
             ui.text(
@@ -5571,7 +5569,7 @@ impl DrawCtx<'_> {
                     cx + 16.0,
                     iy + 10.0,
                     theme::TEXT(),
-                    "Volt Settings & Boost",
+                    "FastX Settings & Boost",
                 );
                 let hw_fit = ui.fit_text(Face::LauncherRegular, 12.0, &hw_summary, cw - 32.0);
                 ui.text(Face::LauncherRegular, 12.0, cx + 16.0, iy + 34.0, theme::MUTED(), &hw_fit);
@@ -6316,7 +6314,7 @@ impl DrawCtx<'_> {
                 ui,
                 self.targets,
                 [x + 14.0, y + 252.0, third, 30.0],
-                "Volt V",
+                "FastX V",
                 Action::EquipPresetCape(PresetCape::VoltCrimson),
                 BtnStyle::Secondary,
                 true,
@@ -7084,7 +7082,7 @@ impl Launcher {
                 self.catalog.status = if crate::platform::open_documents(&id) {
                     "Opened in Files. Return here after copying files.".into()
                 } else {
-                    "Open the system Files app and choose Volt Launcher.".into()
+                    "Open the system Files app and choose FastX Launcher.".into()
                 };
             }
             Some(Action::Import(kind)) => {
@@ -7193,7 +7191,7 @@ impl Launcher {
                     Ok(()) => {
                         self.catalog.refresh_controls(&self.home);
                         self.catalog.status = format!(
-                            "Restored default Volt touch controls for Profile {}.",
+                            "Restored default FastX touch controls for Profile {}.",
                             self.catalog.config.profile
                         );
                     }
@@ -7230,9 +7228,9 @@ impl Launcher {
             }
             Some(Action::PatchNotes) => {
                 self.catalog.status = if crate::platform::open_url(
-                    "https://github.com/entitybrian69-bit/Volt-launcher/releases",
+                    "https://github.com/govindjaatking-jpg/FASTX-launcher-/releases",
                 ) {
-                    "Volt Launcher patch notes opened in browser."
+                    "FastX Launcher patch notes opened in browser."
                 } else {
                     "No browser available to open the patch notes."
                 }
@@ -7240,7 +7238,7 @@ impl Launcher {
             }
             Some(Action::Repository) => {
                 self.catalog.status = if crate::platform::open_repository() {
-                    "Volt Launcher GitHub opened in browser."
+                    "FastX Launcher GitHub opened in browser."
                 } else {
                     "No browser available to open GitHub."
                 }
@@ -7248,7 +7246,7 @@ impl Launcher {
             }
             Some(Action::Discord) => {
                 self.catalog.status = if crate::platform::open_discord() {
-                    "Volt Launcher Discord opened in browser."
+                    "FastX Launcher Discord opened in browser."
                 } else {
                     "No browser available to open Discord."
                 }
@@ -7256,7 +7254,7 @@ impl Launcher {
             }
             Some(Action::AboutWebsite) => {
                 self.catalog.status = if crate::platform::open_website() {
-                    "Volt Launcher website opened in browser."
+                    "FastX Launcher website opened in browser."
                 } else {
                     "No browser available to open the website."
                 }
@@ -7264,9 +7262,9 @@ impl Launcher {
             }
             Some(Action::AboutOwner) => {
                 self.catalog.status = if crate::platform::open_owner_page() {
-                    "Owner page opened in browser."
+                    "FASTX project page opened in browser."
                 } else {
-                    "No browser available to open the owner page."
+                    "No browser available to open the FASTX project page."
                 }
                 .into();
             }
@@ -7569,9 +7567,9 @@ impl Launcher {
                 self.catalog.extras.save(&game_dir);
                 crate::documents::note_mods_changed(&game_dir);
                 self.catalog.status = if on {
-                    "Volt Replay on: sessions are recorded. Watch them from Home > Replays.".into()
+                    "FastX Replay on: sessions are recorded. Watch them from Home > Replays.".into()
                 } else {
-                    "Volt Replay off: sessions are no longer recorded.".into()
+                    "FastX Replay off: sessions are no longer recorded.".into()
                 };
             }
             Some(Action::ToggleReplayButton) => {
@@ -7601,7 +7599,7 @@ impl Launcher {
                 self.catalog.status = if crate::platform::open_documents(&id) {
                     "Opened the recordings folder in Files. Tap an MP4 to play it.".into()
                 } else {
-                    "Open the system Files app and choose Volt Launcher > Recordings.".into()
+                    "Open the system Files app and choose FastX Launcher > Recordings.".into()
                 };
             }
             Some(Action::DeleteRecording(index)) => {
@@ -7709,7 +7707,7 @@ impl Launcher {
                 self.catalog.config.save(&self.home)?;
                 horizon_client::android_runtime::configure_custom_vulkan_driver(None);
                 self.catalog.status =
-                    "Switched back to Volt's built-in Vulkan Supporter driver.".into();
+                    "Switched back to FastX's built-in Vulkan Supporter driver.".into();
             }
             Some(Action::InstallUpdate) => {
                 // In the app: fetch the matched APK, then hand it to Android's
@@ -7841,7 +7839,7 @@ impl Launcher {
                     gfx.save(&game_dir);
                 }
                 self.catalog.status = format!(
-                    "Volt Boost profile set to {} ({} optimizations active).",
+                    "FastX Boost profile set to {} ({} optimizations active).",
                     preset.label(),
                     self.catalog.extras.active_volt_optimizations()
                 );
@@ -8486,7 +8484,7 @@ fn draw_volt_boost_modal(
         mx + 20.0,
         my + 12.0,
         theme::TEXT(),
-        "Volt Boost — Performance Hub",
+        "FastX Boost — Performance Hub",
     );
     let sub = format!("{active_n} Optimizations Active  •  Resident RAM: {rss_mib} MiB");
     let sub_fit = ui.fit_text(Face::LauncherRegular, 12.5, &sub, (mw - 260.0).max(120.0));
@@ -8648,7 +8646,7 @@ fn draw_volt_boost_modal(
         ui,
         targets,
         [mx + 18.0, footer_y + 2.0, 174.0, 36.0],
-        "All Volt Settings",
+        "All FastX Settings",
         Action::Page(Page::VoltSettings),
         BtnStyle::CrimsonOutline,
         true,

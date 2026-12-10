@@ -1,7 +1,13 @@
-# Volt Launcher — Project Shutdown Notice
+# FASTX Launcher
 
-This project has been permanently shut down. After extensive development and testing, we have encountered a large number of persistent bugs, stability problems, compatibility issues, performance regressions, and other technical challenges that could not be resolved in a maintainable way. These issues affected core functionality, the Android port, touch controls, modding support, rendering, and overall reliability across different devices and Minecraft versions. Continuing development on the current codebase was no longer viable.
+FASTX Launcher is an Android-focused community fork of Volt Launcher. This fork gives the launcher its own FASTX name, icon, colors, and project links while keeping the existing launcher features and settings in place.
 
-The owner is now working on a new project called **Volt+**. Volt+ is a direct continuation of this effort, rebuilt from the ground up with lessons learned from the problems encountered here. It aims to deliver a more stable, better-architected native Rust Minecraft experience for Android while carrying forward the original goals of Vulkan rendering, modern touch controls, sandboxed mods, and a clean launcher experience.
+The launcher is a native Rust client for Minecraft Java Edition on Android. It includes account and profile tools, touch-control customization, native add-ons, resource packs, screenshots and replays, graphics options, and in-app updates. See [`docs/android.md`](docs/android.md) for platform details and build instructions.
 
-Thank you to everyone who tried Volt Launcher, reported issues, and supported the project. All further development and announcements will move to Volt+.
+## Project links
+
+- **Source and releases:** [github.com/govindjaatking-jpg/FASTX-launcher-](https://github.com/govindjaatking-jpg/FASTX-launcher-)
+- **Website:** [FASTX Launcher](https://govindjaatking-jpg.github.io/FASTX-launcher-/)
+- **Upstream project:** [Volt Launcher](https://github.com/entitybrian69-bit/Volt-launcher)
+
+FASTX is an independent community fork and is not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Studios.

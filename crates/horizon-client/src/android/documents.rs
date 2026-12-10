@@ -1003,10 +1003,10 @@ fn validate_driver_elf(path: &std::path::Path) -> std::result::Result<(), String
     };
     if hdr[4] != want_class {
         return Err(if want_class == 2 {
-            "Selected Vulkan driver is 32-bit, but this device is running 64-bit Volt Launcher."
+            "Selected Vulkan driver is 32-bit, but this device is running 64-bit FastX Launcher."
                 .into()
         } else {
-            "Selected Vulkan driver is 64-bit, but this device is running 32-bit Volt Launcher."
+            "Selected Vulkan driver is 64-bit, but this device is running 32-bit FastX Launcher."
                 .into()
         });
     }

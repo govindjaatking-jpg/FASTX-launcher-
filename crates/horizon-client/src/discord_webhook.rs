@@ -62,11 +62,11 @@ pub fn post(player: &str, event: Session) {
         player.trim().to_owned()
     };
     let text = match event {
-        Session::Started => format!("🎮 **{player}** started playing Volt Launcher"),
+        Session::Started => format!("🎮 **{player}** started playing FastX Launcher"),
         Session::Stopped => format!("🏁 **{player}** stopped playing"),
     };
     let body = serde_json::json!({
-        "username": "Volt Launcher",
+        "username": "FastX Launcher",
         "embeds": [{
             "description": text,
             "color": EMBED_COLOR,

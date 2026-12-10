@@ -229,7 +229,7 @@ impl Rpc {
                 // and `type` (0 = Playing) are required there, while the
                 // desktop IPC fills both in from the application id.
                 map.entry("name")
-                    .or_insert_with(|| Value::String("Volt Launcher".into()));
+                    .or_insert_with(|| Value::String("FastX Launcher".into()));
                 map.entry("type").or_insert(json!(0));
             }
             args["activity"] = activity;

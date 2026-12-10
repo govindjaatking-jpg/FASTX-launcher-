@@ -406,7 +406,7 @@ impl Launcher {
             return Ok(());
         }
         let window = Arc::new(
-            events.create_window(Window::default_attributes().with_title("Volt Launcher"))?,
+            events.create_window(Window::default_attributes().with_title("FastX Launcher"))?,
         );
         crate::display::prepare(&window)?;
         // Open the GPU device first so `ATLAS_LIMIT` reflects this device's real

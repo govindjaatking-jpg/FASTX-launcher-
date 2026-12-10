@@ -1,4 +1,4 @@
-//! Discord Rich Presence: "Playing Volt Launcher" on the player's Discord profile, with what
+//! Discord Rich Presence: "Playing FastX Launcher" on the player's Discord profile, with what
 //! they are doing (docs/native-client.md). A thread of its own talks to Discord: on desktop
 //! through the Discord app's local IPC socket (Discord's RPC docs: `discord-ipc-N`, frames of
 //! opcode u32 LE + length u32 LE + JSON), on Android through the Rich Presence service the
@@ -18,11 +18,11 @@ use serde_json::{Value, json};
 
 use crate::command::args::GameMode;
 
-/// The "Volt Launcher" application on Discord's developer portal (public: it names the game).
+/// The "FastX Launcher" application on Discord's developer portal (public: it names the game).
 /// Its Rich Presence assets: `volt`, the logo.
 pub const DISCORD_APP_ID: &str = "1569933452453875823";
 /// The two buttons under the activity (Discord allows at most two).
-pub const WEBSITE: &str = "https://entitybrian69-bit.github.io/Volt-launcher/";
+pub const WEBSITE: &str = "https://govindjaatking-jpg.github.io/FASTX-launcher-/";
 pub const DISCORD_INVITE: &str = "https://discord.gg/WsBxGsKyhU";
 /// Whether the application has the game-mode images (`survival`, `creative`, `adventure`,
 /// `spectator`) beside the logo; it doesn't yet.
@@ -307,12 +307,12 @@ impl Conn {
 /// Discord resolves external image URLs in activity assets, so the logo
 /// shows without portal uploads. Builds that reject URL assets fall back
 /// to the `volt` art asset key (uploaded on the developer portal).
-pub const LOGO_URL: &str = "https://entitybrian69-bit.github.io/Volt-launcher/assets/volt-logo.png";
+pub const LOGO_URL: &str = "https://govindjaatking-jpg.github.io/FASTX-launcher-/assets/fastx-logo.png";
 pub const LOGO_ASSET: &str = "volt";
 
 /// The activity Discord shows for `status`; `None` clears it.
 fn activity(status: Status, since: Option<u64>) -> Option<Value> {
-    let mut assets = json!({"large_image": LOGO_URL, "large_text": "Volt Launcher"});
+    let mut assets = json!({"large_image": LOGO_URL, "large_text": "FastX Launcher"});
     let (details, state, party) = match status {
         Status::Off => return None,
         Status::Launcher => ("In the launcher", None, None),

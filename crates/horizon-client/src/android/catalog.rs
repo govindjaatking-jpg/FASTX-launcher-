@@ -52,7 +52,7 @@ impl RendererMode {
 }
 
 fn default_launcher_dark() -> bool { true }
-fn default_launcher_accent() -> u32 { 0x79e59c }
+fn default_launcher_accent() -> u32 { 0x25baff }
 fn default_launcher_liquid() -> bool { true }
 
 fn default_pack_source() -> crate::shader_catalog::Origin {
@@ -187,8 +187,8 @@ impl Config {
         if value.get("launcher_accent").is_none() { config.launcher_accent = default_launcher_accent(); }
         if value.get("launcher_liquid").is_none() { config.launcher_liquid = default_launcher_liquid(); }
         config.launcher_accent &= 0x00ff_ffff;
-        // The launcher's stock look moved from violet to the reference blue;
-        // carry installs that still sit on the old default across with it.
+        // FASTX uses an electric-blue stock accent; migrate only known stock defaults,
+        // preserving any accent the player chose themselves.
         if matches!(config.launcher_accent, 0x6b4bff | 0x3b82f6 | 0x5b67f2) {
             config.launcher_accent = default_launcher_accent();
         }
@@ -279,7 +279,7 @@ impl Page {
             Self::Controls => "Controls",
             Self::Mouse => "Mouse",
             Self::Installed => "Installed",
-            Self::VoltSettings => "Volt Settings",
+            Self::VoltSettings => "FASTX Settings",
             Self::Settings => "Settings",
         }
     }
@@ -945,7 +945,7 @@ impl Catalog {
         let game = self.config.game_home(home);
         if source_only_mod(&project) {
             if project.id == "accurate_block_placement" {
-                self.status = "This mod is excluded from Volt.".into();
+                self.status = "This mod is excluded from FastX.".into();
                 return;
             }
             self.downloading = Some((project.source, project.id.clone()));
@@ -960,7 +960,7 @@ impl Catalog {
                     horizon_client::bundled_native::set_installed(&game, &project.id, true).map_err(|e| e.to_string())?;
                     Ok(Reply::NativeSource(format!("{} installed for this profile using bundled APK code.", project.title)))
                 } else {
-                    Ok(Reply::NativeSource(format!("{} source downloaded; no compatible Volt APK build is available yet.", project.title)))
+                    Ok(Reply::NativeSource(format!("{} source downloaded; no compatible FastX APK build is available yet.", project.title)))
                 }
             });
             return;
@@ -1334,7 +1334,7 @@ fn fetch_and_round_icon(home: &Path, url: &str) -> Option<(u64, Vec<u8>)> {
         ureq::AgentBuilder::new()
             .https_only(true)
             .user_agent(&format!(
-                "VoltLauncher/{} (github.com/entitybrian69-bit/Volt-launcher)",
+                "FastXLauncher/{} (github.com/govindjaatking-jpg/FASTX-launcher-)",
                 crate::backend::VERSION
             ))
             .timeout_connect(std::time::Duration::from_secs(12))

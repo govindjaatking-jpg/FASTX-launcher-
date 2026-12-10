@@ -328,7 +328,7 @@ pub fn cache_dir() -> Option<std::path::PathBuf> {
 }
 
 pub fn open_repository() -> bool {
-    open_url("https://github.com/entitybrian69-bit/Volt-launcher")
+    open_url("https://github.com/govindjaatking-jpg/FASTX-launcher-")
 }
 pub fn open_discord() -> bool {
     open_url(horizon_client::discord_presence::DISCORD_INVITE)
@@ -337,7 +337,7 @@ pub fn open_website() -> bool {
     open_url(horizon_client::discord_presence::WEBSITE)
 }
 pub fn open_owner_page() -> bool {
-    open_url("https://entitybrian69-bit.github.io/Volt-launcher/owner.html")
+    open_url("https://govindjaatking-jpg.github.io/FASTX-launcher-/about.html")
 }
 pub fn open_ely_register() -> bool {
     open_url("https://account.ely.by/register")

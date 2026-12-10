@@ -1075,7 +1075,7 @@ jobs:
               ]),
               encoding="utf-8",
           )
-          print(f"Building Volt Launcher with monotonic versionCode={version_code}", flush=True)
+          print(f"Building FastX Launcher with monotonic versionCode={version_code}", flush=True)
 
           # Branch pushes feed the rolling `debug` release as a SEPARATE app
           # (ae.net.Voltlauncher.debug): it installs beside the stable launcher
@@ -1172,7 +1172,7 @@ jobs:
 
               dist = Path(".local/android/dist") / abi
               dist.mkdir(parents=True, exist_ok=True)
-              apk_name = f"Volt-Launcher-{version}-{abi}.apk"
+              apk_name = f"FastX-Launcher-{version}-{abi}.apk"
               dst_apk = dist / apk_name
 
               def entry_order(info):
@@ -1460,7 +1460,7 @@ jobs:
       - name: Upload APK artifact (${{ matrix.abi }})
         uses: actions/upload-artifact@v4
         with:
-          name: Volt-Launcher-${{ steps.stage.outputs.version }}-${{ matrix.abi }}
+          name: FastX-Launcher-${{ steps.stage.outputs.version }}-${{ matrix.abi }}
           path: .local/android/dist/${{ matrix.abi }}/*
           if-no-files-found: error
           retention-days: 30
@@ -1485,7 +1485,7 @@ jobs:
       - name: Download every built per-ABI APK
         uses: actions/download-artifact@v4
         with:
-          pattern: Volt-Launcher-*
+          pattern: FastX-Launcher-*
           path: .local/android/universal-collect
 
       - name: Install Android build-tools
@@ -1556,7 +1556,7 @@ jobs:
 
           dist = Path(".local/android/dist/universal")
           dist.mkdir(parents=True, exist_ok=True)
-          apk_name = f"Volt-Launcher-{version}-universal.apk"
+          apk_name = f"FastX-Launcher-{version}-universal.apk"
           dst_apk = dist / apk_name
 
           def entry_order(info):
@@ -1683,7 +1683,7 @@ jobs:
       - name: Upload universal APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Volt-Launcher-${{ steps.merge.outputs.version }}-universal
+          name: FastX-Launcher-${{ steps.merge.outputs.version }}-universal
           path: .local/android/dist/universal/*.apk
           if-no-files-found: error
           retention-days: 30
@@ -1704,7 +1704,7 @@ jobs:
       - name: Download built APK artifacts
         uses: actions/download-artifact@v4
         with:
-          pattern: Volt-Launcher-*
+          pattern: FastX-Launcher-*
           path: .local/android/release-collect
           merge-multiple: true
 
@@ -1723,7 +1723,7 @@ jobs:
           import zipfile
 
           collect = Path(".local/android/release-collect")
-          apks = sorted(collect.glob("Volt-Launcher-*.apk"))
+          apks = sorted(collect.glob("FastX-Launcher-*.apk"))
           if not apks:
               raise SystemExit("No APKs found to publish")
 
@@ -1744,7 +1744,7 @@ jobs:
               # constant asset names, so nothing stale survives a version bump.
               renamed = []
               for p in apks:
-                  q = p.with_name(p.name.replace(f"Volt-Launcher-{version}-", "Volt-Launcher-debug-"))
+                  q = p.with_name(p.name.replace(f"FastX-Launcher-{version}-", "FastX-Launcher-debug-"))
                   p.rename(q)
                   renamed.append(q)
               apks = renamed
@@ -1766,9 +1766,9 @@ jobs:
           # the single rolling `debug` release. No pre-releases, ever.
           tag = os.environ["REF_NAME"] if is_tag else "debug"
           title = (
-              f"Volt Launcher {tag}"
+              f"FastX Launcher {tag}"
               if is_tag
-              else f"Volt Launcher Debug Build ({version} @ {os.environ['SHA_SHORT'][:7]})"
+              else f"FastX Launcher Debug Build ({version} @ {os.environ['SHA_SHORT'][:7]})"
           )
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
@@ -1798,11 +1798,11 @@ jobs:
           downloads live on the latest `v*` release.
 
           This build is a **separate app** (`ae.net.Voltlauncher.debug`, shown
-          as "Volt Debug"): it installs next to the stable Volt Launcher and
+          as "FastX Debug"): it installs next to the stable FastX Launcher and
           never replaces it. Your stable install, worlds and settings are
           untouched; the debug app keeps its own data.
 
-          This APK includes selected native Volt features inspired by third-party mods.
+          This APK includes selected native FastX features inspired by third-party mods.
           The catalog does **not** implement all original mods, their complete settings
           screens, or all keybindings. Most entries still use placeholder icons.
           Original icons are included for AppleSkin, Armor HUD, Low Fire, Mod Menu,
@@ -1812,7 +1812,7 @@ jobs:
 
           **Biomes Unseen** (`biomes_unseen.hmod`, attached): 44 data-driven biomes
           (39 Overworld, 5 Nether), 176 blocks and 29 items. The APK does not bundle
-          it. Install on Android: copy the asset link above, open Volt Launcher >
+          it. Install on Android: copy the asset link above, open FastX Launcher >
           Mods, paste the HTTPS URL and tap Import .hmod; then enable Biomes Unseen
           in Installed (or the game's Options > Mods) and create a new world.
           EOF
@@ -1826,7 +1826,7 @@ jobs:
             gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
             sleep 5
             gh release create "$TAG" \
-              .local/android/release-collect/Volt-Launcher-*.apk \
+              .local/android/release-collect/FastX-Launcher-*.apk \
               .local/android/release-collect/biomes_unseen.hmod \
               .local/android/release-collect/SHA256SUMS.txt \
               .local/android/release-collect/LICENSE.txt \
@@ -1837,7 +1837,7 @@ jobs:
               --latest=false
           elif gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" \
-              .local/android/release-collect/Volt-Launcher-*.apk \
+              .local/android/release-collect/FastX-Launcher-*.apk \
               .local/android/release-collect/biomes_unseen.hmod \
               .local/android/release-collect/SHA256SUMS.txt \
               .local/android/release-collect/LICENSE.txt \
@@ -1846,7 +1846,7 @@ jobs:
             gh release edit "$TAG" --title "$TITLE" --notes-file "$NOTES_FILE"
           else
             gh release create "$TAG" \
-              .local/android/release-collect/Volt-Launcher-*.apk \
+              .local/android/release-collect/FastX-Launcher-*.apk \
               .local/android/release-collect/biomes_unseen.hmod \
               .local/android/release-collect/SHA256SUMS.txt \
               .local/android/release-collect/LICENSE.txt \

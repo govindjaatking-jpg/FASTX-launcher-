@@ -2845,7 +2845,7 @@ impl Title {
                 Action::OpenUri("https://discord.gg/WsBxGsKyhU".to_owned())
             }
             (Mode::Main, Some(126)) => {
-                Action::OpenUri("https://entitybrian69-bit.github.io/Volt-launcher/".to_owned())
+                Action::OpenUri("https://govindjaatking-jpg.github.io/FASTX-launcher-/".to_owned())
             }
             (Mode::Main, Some(3)) => Action::Options,
             (Mode::Main, Some(8)) => Action::VoltBoost,
@@ -3655,7 +3655,7 @@ mod classic_tests {
                     126,
                     cx + 38.0,
                     "volt/v",
-                    "https://entitybrian69-bit.github.io/Volt-launcher/",
+                    "https://govindjaatking-jpg.github.io/FASTX-launcher-/",
                 ),
             ] {
                 let b = buttons.iter().find(|b| b.id == id).unwrap();

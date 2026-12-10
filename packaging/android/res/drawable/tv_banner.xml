@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Volt Launcher scalable TV banner, obsidian & crimson-red, no game assets. -->
+<!-- FASTX Launcher Android TV banner. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="320dp" android:height="180dp"
     android:viewportWidth="320" android:viewportHeight="180">
-    <path android:fillColor="#07070A" android:pathData="M0,0h320v180h-320z" />
-    <path android:fillColor="#9A9AA8" android:pathData="M126,38l28,88l20,0l42,-96l-18,0l-34,76l-20,-68z" />
-    <path android:fillColor="#F4F4F8" android:pathData="M116,42l30,88l20,0l42,-96l-22,0l-30,70l-18,-62z" />
-    <path android:fillColor="#DC143C" android:pathData="M0,162h320v18h-320z" />
+    <path android:fillColor="#080D19" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#F2F7FF" android:pathData="M48,43h93v23h-66v18h56v22h-56v34h-27z" />
+    <path android:fillColor="#25BAFF" android:pathData="M157,43h28l20,31l20,-31h31l-36,47l38,50h-32l-22,-34l-23,34h-32l36,-50z" />
+    <path android:fillColor="#25BAFF" android:pathData="M35,153h250v4h-250z" />
 </vector>

@@ -1,4 +1,4 @@
-//! Visual **Control Editor** for Volt Launcher, 1:1 with PojavLauncher's
+//! Visual **Control Editor** for FastX Launcher, 1:1 with PojavLauncher's
 //! customcontrols editor: a full-screen canvas showing the live layout, a
 //! floating cogwheel opening the context menu (Add button / Add button
 //! drawer / Add joystick / Load / Save / Select default controlmap /
@@ -647,7 +647,7 @@ impl ControlsStudio {
             }
         }
 
-        // Built-in buttons when visible (e.g. Volt Default layout)
+        // Built-in buttons when visible (e.g. FastX Default layout)
         if self.settings.custom_buttons.is_empty() {
             for control in Control::ALL {
                 if control == Control::Move {
@@ -975,7 +975,7 @@ impl ControlsStudio {
                             .imported_from
                             .as_ref()
                             .map(|m| m.name.clone())
-                            .unwrap_or_else(|| "Volt Default".into());
+                            .unwrap_or_else(|| "FastX Default".into());
                         Some(format!("Control editor saved \"{title}\" to active profile."))
                     }
                     Err(e) => {
@@ -1701,7 +1701,7 @@ impl ControlsStudio {
             );
         }
 
-        // Built-in buttons when editing the stock Volt Default layout.
+        // Built-in buttons when editing the stock FastX Default layout.
         if self.settings.custom_buttons.is_empty() {
             for control in Control::ALL {
                 if control == Control::Move {

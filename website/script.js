@@ -1,4 +1,4 @@
-/* Volt Launcher site — original animation code. */
+/* FASTX Launcher website interactions. */
 
 /* Year stamp */
 const y = document.getElementById("year");
@@ -52,7 +52,7 @@ document.querySelectorAll("[data-count]").forEach((el) => counter.observe(el));
   if (!arm64 && !v7a) return;
   try {
     const res = await fetch(
-      "https://api.github.com/repos/entitybrian69-bit/Volt-launcher/releases?per_page=15"
+      "https://api.github.com/repos/govindjaatking-jpg/FASTX-launcher-/releases?per_page=15"
     );
     if (!res.ok) return;
     const releases = await res.json();
@@ -86,7 +86,7 @@ document.querySelectorAll(".card").forEach((card) => {
   });
 });
 
-/* Ember particle field */
+/* Electric particle field */
 const canvas = document.getElementById("particles");
 if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const ctx = canvas.getContext("2d");
@@ -126,8 +126,8 @@ if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const flicker = 0.75 + 0.25 * Math.sin(now / 320 + m.tw * 3);
       ctx.beginPath();
       ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(220, 38, 56, ${m.a * flicker})`;
-      ctx.shadowColor = "rgba(220, 38, 56, 0.9)";
+      ctx.fillStyle = `rgba(37, 186, 255, ${m.a * flicker})`;
+      ctx.shadowColor = "rgba(37, 186, 255, 0.9)";
       ctx.shadowBlur = 8 * dpr;
       ctx.fill();
     }
